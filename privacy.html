@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>隐私政策 · 点物记</title>
+  <style>
+    :root {
+      --canvas: #FBFAF7;
+      --surface: #F7F6F1;
+      --subtle: #EDEBE3;
+      --hairline: #E4E3DA;
+      --ink-primary: #1A1A1A;
+      --ink-secondary: #4E4E4B;
+      --ink-muted: #87867F;
+      --accent: #1A1A1A;
+      --accent-fg: #FBFAF7;
+      --inbound: #3F6A4E;
+      --amber: #C96442;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #141413;
+        --surface: #1E1E1B;
+        --subtle: #2A2925;
+        --hairline: #302F2B;
+        --ink-primary: #F5F4EF;
+        --ink-secondary: #B5B3AB;
+        --ink-muted: #807E77;
+        --accent: #F0EEE6;
+        --accent-fg: #1A1A1A;
+        --inbound: #64A17A;
+        --amber: #DF8261;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.72;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pill:hover {
+      color: var(--ink-primary);
+      background: var(--subtle);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .hero {
+      padding: 28px 0 22px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 26px;
+    }
+
+    .summary-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--ink-primary);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .summary-item {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .summary-item strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+      color: var(--ink-primary);
+    }
+
+    .summary-item span {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      display: block;
+      line-height: 1.55;
+    }
+
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 14px;
+    }
+
+    .section-band h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .section-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    li strong {
+      color: var(--ink-primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    td {
+      color: var(--ink-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--subtle);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: var(--subtle);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--ink-primary);
+    }
+
+    a {
+      color: var(--ink-primary);
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 20px 16px 48px;
+      }
+      .hero h1 {
+        font-size: 24px;
+      }
+      th, td {
+        padding: 9px 6px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">点</span>
+        <span class="brand-name" data-zh="点物记" data-en="DianWuJi · 点物记">点物记</span>
+      </a>
+      <nav class="nav-group" aria-label="页面导航与语言切换">
+        <a class="pill" href="./support.html" data-zh="技术支持" data-en="Support">技术支持</a>
+        <button type="button" class="pill active" id="btn-zh" onclick="setLang('zh')">中文</button>
+        <button type="button" class="pill" id="btn-en" onclick="setLang('en')">EN</button>
+      </nav>
+    </header>
+
+    <!-- ==================== 简体中文版 ==================== -->
+    <article id="content-zh">
+      <section class="hero">
+        <h1>点物记隐私政策</h1>
+        <div class="meta-row">
+          <span>生效日期：2026 年 12 月 7 日</span>
+          <span>更新日期：2026 年 12 月 7 日</span>
+          <span>适用平台：iOS / iPadOS</span>
+        </div>
+      </section>
+
+      <section class="summary-card" aria-label="隐私要点概览">
+        <div class="summary-title">核心隐私承诺一览</div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <strong>无需注册账号</strong>
+            <span>开箱即用，不收集手机号、姓名、设备广告标识符（IDFA）或个人画像。</span>
+          </div>
+          <div class="summary-item">
+            <strong>数据默认本地存储</strong>
+            <span>物品清单、位置分类、照片与记录保存在您本机沙盒中，开发者不设业务服务器。</span>
+          </div>
+          <div class="summary-item">
+            <strong>无广告、无统计追踪</strong>
+            <span>未集成任何第三方广告联盟、行为埋点或崩溃追踪 SDK。</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>引言</h2>
+          <span class="section-num">01</span>
+        </div>
+        <div class="card">
+          <p>「点物记」（以下简称“本应用”）由个人开发者 Eddie 独立开发与维护。我们深知个人信息与隐私安全的重要性，本隐私政策旨在清晰说明本应用在您使用过程中如何处理、存储与保护您的数据，以及您享有的各项控制权。</p>
+          <p>请在使用本应用前仔细阅读本政策。若您对任何条款存在疑问，可随时通过文末邮箱与开发者联系。</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>我们收集与存储哪些信息</h2>
+          <span class="section-num">02</span>
+        </div>
+        <div class="card">
+          <ul>
+            <li><strong>本应用不收集个人身份信息</strong>：我们不要求您注册登录，也不会向开发者服务器上传您的姓名、手机号、位置轨迹、通讯录或设备识别码。</li>
+            <li><strong>本地数据库存储</strong>：您在应用内创建的物品名称、数量、分类、存放位置、条码、备注、物品照片及盘点变动记录，均通过 Apple 原生 SwiftData 框架存储在您设备本地的应用沙盒目录中。</li>
+            <li><strong>可选的 Apple iCloud 同步</strong>：若您在「设置 → 数据与备份」中开启了 iCloud 同步（需设备已登录 Apple 账号并具备 iCloud 权限），上述记录将通过 Apple 官方 CloudKit 加密同步至您个人专属的 iCloud 私有数据库。同步过程完全由 Apple iCloud 基础设施托管，开发者无法读取、修改或访问您的私有云端数据。</li>
+            <li><strong>本机钥匙串（Keychain）凭据</strong>：如您选择启用语音或识图辅助功能，您自行填入的第三方 API Key 仅使用 iOS / iPadOS 系统钥匙串（Keychain）安全保存在本机，不会同步或上报至开发者。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>系统权限使用说明</h2>
+          <span class="section-num">03</span>
+        </div>
+        <div class="card">
+          <p>本应用严格遵循权限最小化原则，所有敏感权限仅在您主动触发对应功能时向系统申请；即使拒绝部分权限，仍可正常使用基础物品记录功能。</p>
+          <table>
+            <thead>
+              <tr>
+                <th>系统权限</th>
+                <th>使用场景</th>
+                <th>处理方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>相机</td>
+                <td>扫描条形码 / 二维码、拍摄物品图片、拍摄单据进行文字识别</td>
+                <td>扫码与拍照在本地完成；物品照片压缩后保存在本地。仅当您主动发起单据识图时，所选图片才会发送至您配置的识别接口。</td>
+              </tr>
+              <tr>
+                <td>相册</td>
+                <td>从系统相册选取照片作为物品配图，或选取图片进行批量识别</td>
+                <td>仅读取您主动勾选的单张或多张图片，不扫描、不读取您相册中的其他照片。</td>
+              </tr>
+              <tr>
+                <td>麦克风</td>
+                <td>在语音助手页面按住说话进行语音录入</td>
+                <td>仅在您主动录音期间采集音频，不进行后台监听；音频仅用于当次语音转写请求，不留存至开发者服务器。</td>
+              </tr>
+              <tr>
+                <td>面容 ID / 触控 ID</td>
+                <td>可选开启「应用锁」保护库存清单与照片隐私</td>
+                <td>通过系统 LocalAuthentication 框架在设备本地完成身份验证，本应用无法读取、不会收集也绝不上传任何生物特征数据。</td>
+              </tr>
+              <tr>
+                <td>通知（角标）</td>
+                <td>可选开启「桌面低库存角标」功能</td>
+                <td>仅在本地更新应用图标数字角标以提示需补货数量，不向您发送任何营销或远端推送通知。</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="note">您可随时在 iPhone / iPad 的「设置 → 点物记」中查看、关闭或重新授予上述任意系统权限。</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>第三方服务与网络请求说明</h2>
+          <span class="section-num">04</span>
+        </div>
+        <div class="card">
+          <ul>
+            <li><strong>完全离线可用</strong>：如您未配置第三方 API Key，本应用所有核心物品盘点、条码扫描、分类筛选及 CSV / JSON 导入导出功能均可完全离线使用，不会对外发起业务网络请求。</li>
+            <li><strong>用户自配的 DeepSeek API（可选）</strong>：当您在「设置」中主动填写您自己的 DeepSeek API Key，并手动触发智能问答、语音转写（ASR）、语音播报（TTS）、单据识图（OCR）或余额查询时，本应用会使用您提供的密钥，通过 HTTPS 加密通道由您的设备直接请求 DeepSeek 官方接口（<code>api.deepseek.com</code>），请求不经过任何开发者自建中转服务器。此类数据在传输至 DeepSeek 后的处理与保留规则适用 DeepSeek 官方服务条款与隐私政策。</li>
+            <li><strong>无第三方广告与分析 SDK</strong>：本应用未接入任何第三方广告、数据分析、用户画像或社交分享 SDK。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>您的数据权利（导出、管理与删除）</h2>
+          <span class="section-num">05</span>
+        </div>
+        <div class="card">
+          <ul>
+            <li><strong>随时查阅与修改</strong>：您可在应用内随时新增、编辑或删除任意物品、位置、分类及历史记录。</li>
+            <li><strong>自由导出备份</strong>：您可在「设置 → 数据与备份」中随时导出标准 CSV 表格，或导出包含照片与全部记录的完整 JSON 备份文件，完全掌控自己的数据迁移。</li>
+            <li><strong>一键清空与彻底删除</strong>：您可在「设置 → 数据与备份」中使用「清空全部库存数据」一键删除本机全部业务数据，也可随时在「设置」中清除已保存的 API Key。卸载本应用后，设备本地沙盒数据将由系统彻底移除；若曾开启 iCloud 同步，您可在 iOS 系统「设置 → Apple 账号 → iCloud → 管理储存空间」中随时删除对应的 iCloud 备份数据。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>未成年人保护</h2>
+          <span class="section-num">06</span>
+        </div>
+        <div class="card">
+          <p>本应用是一款通用个人物品记录工具，不以未成年人为特定目标群体，也不会主动收集未成年人的个人身份信息。如您是未成年人的监护人，对本应用的数据处理存在任何疑问，请通过下方邮箱联系我们。</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>隐私政策的更新与联系我们</h2>
+          <span class="section-num">07</span>
+        </div>
+        <div class="card">
+          <p>若因功能调整或法律法规要求需要修订本隐私政策，我们将在此页面公布更新后的版本并标明最新生效日期，同时在应用内「设置 → 关于点物记 → 隐私政策」中同步更新。</p>
+          <p>如您对本隐私政策有任何问题、意见或建议，请通过以下方式联系开发者：</p>
+          <ul>
+            <li><strong>开发者</strong>：Eddie</li>
+            <li><strong>联系邮箱</strong>：<a href="mailto:kafeih@163.com">kafeih@163.com</a>（通常在 7 个工作日内回复）</li>
+            <li><strong>技术支持</strong>：<a href="./support.html">查看点物记技术支持页面</a></li>
+          </ul>
+        </div>
+      </section>
+    </article>
+
+    <!-- ==================== English Version ==================== -->
+    <article id="content-en" class="hidden" lang="en">
+      <section class="hero">
+        <h1>Privacy Policy · DianWuJi (点物记)</h1>
+        <div class="meta-row">
+          <span>Effective Date: December 7, 2026</span>
+          <span>Last Updated: December 7, 2026</span>
+          <span>Platform: iOS / iPadOS</span>
+        </div>
+      </section>
+
+      <section class="summary-card" aria-label="Privacy highlights">
+        <div class="summary-title">At a Glance</div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <strong>No Account Required</strong>
+            <span>We do not require registration and do not collect your name, phone number, IDFA, or tracking profiles.</span>
+          </div>
+          <div class="summary-item">
+            <strong>Local-First Storage</strong>
+            <span>Your items, locations, photos, and logs stay on your device. The developer operates no backend server to store your data.</span>
+          </div>
+          <div class="summary-item">
+            <strong>Zero Ads &amp; Trackers</strong>
+            <span>No third-party advertising, analytics, or behavioral tracking SDKs are bundled in the app.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>Overview</h2>
+          <span class="section-num">01</span>
+        </div>
+        <div class="card">
+          <p>DianWuJi (点物记, “the App”) is independently developed and maintained by Eddie. We respect your privacy and designed the App around local-first storage and user control. This Privacy Policy explains what data is processed, how permissions are used, and how you can manage or delete your information.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>Data Storage &amp; Sync</h2>
+          <span class="section-num">02</span>
+        </div>
+        <div class="card">
+          <ul>
+            <li><strong>No Personal Data Collected by Developer</strong>: We do not collect personal identity information, location history, contacts, or advertising identifiers.</li>
+            <li><strong>On-Device Storage</strong>: All item entries, categories, storage locations, photos, and stock logs are saved locally inside your device sandbox via Apple SwiftData.</li>
+            <li><strong>Optional Apple iCloud Sync</strong>: If you enable iCloud Sync in Settings, your data syncs exclusively through Apple CloudKit into your private iCloud container tied to your Apple Account. The developer cannot view or access your private iCloud database.</li>
+            <li><strong>System Keychain Credentials</strong>: If you choose to enter a personal DeepSeek API Key, it is stored locally in the iOS / iPadOS Keychain and is never sent to the developer.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>System Permissions</h2>
+          <span class="section-num">03</span>
+        </div>
+        <div class="card">
+          <ul>
+            <li><strong>Camera</strong>: Used only when you scan barcodes/QR codes, photograph items, or capture documents for OCR.</li>
+            <li><strong>Photo Library</strong>: Used only to read the specific photos you pick for item thumbnails or photo recognition.</li>
+            <li><strong>Microphone</strong>: Used only while you actively hold or tap to speak with the voice assistant; no background recording occurs.</li>
+            <li><strong>Face ID / Touch ID</strong>: Used optionally when you enable App Lock to protect your inventory records via Apple LocalAuthentication on-device; the App never reads, stores, or uploads biometric data.</li>
+            <li><strong>Notifications (App Badge Only)</strong>: Used optionally to update the local home-screen badge count for low-stock reminders; no marketing push notifications are sent.</li>
+          </ul>
+          <div class="note">You can revoke or modify any permission at any time in iOS / iPadOS Settings &rarr; DianWuJi (点物记).</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>Optional Third-Party API</h2>
+          <span class="section-num">04</span>
+        </div>
+        <div class="card">
+          <p>Core inventory management, barcode scanning, and CSV/JSON import &amp; export work completely offline without configuring any external API.</p>
+          <p>Only when you manually configure your own DeepSeek API Key in Settings and invoke assistant chat, speech-to-text (ASR), text-to-speech (TTS), document OCR, or balance lookup will your device send the relevant request directly over HTTPS to DeepSeek’s official endpoint (<code>api.deepseek.com</code>) without passing through any developer proxy. Such requests are governed by DeepSeek’s terms and privacy policy.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>Export, Control &amp; Deletion</h2>
+          <span class="section-num">05</span>
+        </div>
+        <div class="card">
+          <p>You can export your complete dataset at any time as CSV or full JSON backup (including photos and logs) from Settings &rarr; Data &amp; Backup. You can delete individual entries, clear all local data in one tap, clear your saved API Key, or uninstall the App to remove local sandbox data completely. If iCloud Sync was enabled, you may also remove cloud data via Apple Settings &rarr; Apple Account &rarr; iCloud &rarr; Manage Storage.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-band">
+          <h2>Children’s Privacy &amp; Contact</h2>
+          <span class="section-num">06</span>
+        </div>
+        <div class="card">
+          <p>The App is a general-purpose utility and does not knowingly collect personal information from children. We may update this policy as the App evolves and will revise the effective date above accordingly.</p>
+          <p>If you have any privacy questions or requests, please contact the developer:</p>
+          <ul>
+            <li><strong>Developer</strong>: Eddie</li>
+            <li><strong>Email</strong>: <a href="mailto:kafeih@163.com">kafeih@163.com</a> (replies within 7 business days)</li>
+            <li><strong>Support</strong>: <a href="./support.html">DianWuJi Support Page</a></li>
+          </ul>
+        </div>
+      </section>
+    </article>
+
+    <footer>
+      <span>&copy; 2026 点物记 · Eddie</span>
+      <span>
+        <a href="./support.html">技术支持</a>
+        <!-- 备案通过后可取消注释并替换为真实备案号：
+        &nbsp;·&nbsp; <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备XXXXXXXX号-1A</a>
+        -->
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      var zh = document.getElementById('content-zh');
+      var en = document.getElementById('content-en');
+      var btnZh = document.getElementById('btn-zh');
+      var btnEn = document.getElementById('btn-en');
+      var isEn = (lang === 'en');
+      zh.classList.toggle('hidden', isEn);
+      en.classList.toggle('hidden', !isEn);
+      btnZh.classList.toggle('active', !isEn);
+      btnEn.classList.toggle('active', isEn);
+      document.documentElement.lang = isEn ? 'en' : 'zh-CN';
+      document.title = isEn ? 'Privacy Policy · DianWuJi' : '隐私政策 · 点物记';
+      document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+        el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+      });
+    }
+    if (window.location.search.indexOf('lang=en') !== -1) {
+      setLang('en');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>点物记 · 个人物品盘点与收纳记录</title>
+  <style>
+    :root {
+      --canvas: #FBFAF7;
+      --surface: #F7F6F1;
+      --subtle: #EDEBE3;
+      --hairline: #E4E3DA;
+      --ink-primary: #1A1A1A;
+      --ink-secondary: #4E4E4B;
+      --ink-muted: #87867F;
+      --accent: #1A1A1A;
+      --accent-fg: #FBFAF7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #141413;
+        --surface: #1E1E1B;
+        --subtle: #2A2925;
+        --hairline: #302F2B;
+        --ink-primary: #F5F4EF;
+        --ink-secondary: #B5B3AB;
+        --ink-muted: #807E77;
+        --accent: #F0EEE6;
+        --accent-fg: #1A1A1A;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--canvas);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 20px 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink-primary);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    .card li { margin-bottom: 8px; }
+    .card li:last-child { margin-bottom: 0; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    footer a {
+      color: var(--ink-muted);
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <span class="badge">iPhone &amp; iPad · iOS 17.0+</span>
+    <h1>点物记</h1>
+    <p class="lead">简洁、克制、本地优先的个人物品盘点与多级位置收纳工具。支持扫码建档、多级位置树、CSV/JSON 备份导出与可选 iCloud 同步。</p>
+
+    <div class="actions">
+      <a class="btn primary" href="./privacy.html">阅读隐私政策</a>
+      <a class="btn" href="./support.html">技术支持与常见问题</a>
+    </div>
+
+    <section class="card">
+      <ul>
+        <li>无需注册登录，所有物品清单与照片默认保存在您设备本地。</li>
+        <li>支持多级位置分类、条码/二维码扫描、快速增减盘点与历史流水回顾。</li>
+        <li>支持一键导出 CSV 表格或包含照片与记录的完整 JSON 备份。</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 点物记 · Eddie · <a href="mailto:kafeih@163.com">kafeih@163.com</a></span>
+      <span>
+        <a href="./privacy.html">隐私政策</a> · <a href="./support.html">技术支持</a>
+        <!-- 备案通过后可取消注释并替换为真实备案号：
+        · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备XXXXXXXX号-1A</a>
+        -->
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
